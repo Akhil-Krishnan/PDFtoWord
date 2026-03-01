@@ -1,0 +1,527 @@
+/* =========================================================================
+   PDF to Word Converter — Stylesheet
+   ========================================================================= */
+
+/* ── Custom Properties ──────────────────────────────────────────────────── */
+:root {
+    --color-primary:      #2563eb;
+    --color-primary-dark: #1d4ed8;
+    --color-primary-bg:   #eff6ff;
+    --color-success:      #16a34a;
+    --color-success-bg:   #dcfce7;
+    --color-error:        #dc2626;
+    --color-error-bg:     #fef2f2;
+    --color-error-border: #fecaca;
+    --color-surface:      #ffffff;
+    --color-bg:           #f8fafc;
+    --color-border:       #e2e8f0;
+    --color-text:         #1e293b;
+    --color-muted:        #64748b;
+    --color-drag-bg:      #f0f7ff;
+    --color-drag-border:  #93c5fd;
+
+    --radius-sm:    6px;
+    --radius:       12px;
+    --radius-lg:    16px;
+
+    --shadow-sm:    0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow:       0 4px 24px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.35);
+
+    --transition:   0.18s ease;
+    --font:         -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+}
+
+/* ── Reset & Base ───────────────────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 32px 16px 48px;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.site-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 12px 24px;
+}
+
+.header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-text);
+    letter-spacing: -0.01em;
+}
+
+.header-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-success);
+    background: var(--color-success-bg);
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.hero {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.hero-title {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    margin-bottom: 10px;
+}
+
+.hero-subtitle {
+    font-size: 1rem;
+    color: var(--color-muted);
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.hero-subtitle strong {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────── */
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+/* ── Drop Zone ──────────────────────────────────────────────────────────── */
+.drop-zone {
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius);
+    padding: 40px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition);
+    outline: none;
+}
+
+.drop-zone:hover,
+.drop-zone:focus-visible {
+    border-color: var(--color-primary);
+    background: var(--color-primary-bg);
+}
+
+.drop-zone.drag-over {
+    border-color: var(--color-primary);
+    background: var(--color-drag-bg);
+    border-style: solid;
+}
+
+.drop-zone:focus-visible {
+    box-shadow: var(--shadow-focus);
+}
+
+.drop-icon {
+    margin-bottom: 6px;
+}
+
+.drop-primary {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.drop-secondary {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+.drop-hint {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    margin-top: 4px;
+}
+
+/* Hide the native file input visually but keep it accessible */
+#file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+/* ── File Preview ───────────────────────────────────────────────────────── */
+.file-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+}
+
+.file-preview-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.file-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--color-text);
+}
+
+.file-size {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    margin-top: 2px;
+}
+
+/* ── Privacy Note ───────────────────────────────────────────────────────── */
+.privacy-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    text-align: center;
+    justify-content: center;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: var(--font);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    outline: none;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.btn:focus-visible {
+    box-shadow: var(--shadow-focus);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-dark);
+}
+
+.btn-primary:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-success {
+    background: var(--color-success);
+    color: #fff;
+}
+
+.btn-success:hover {
+    background: #15803d;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-outline:hover {
+    background: var(--color-primary-bg);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--color-muted);
+    border: 1px solid var(--color-border);
+}
+
+.btn-ghost:hover {
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+.btn-full {
+    width: 100%;
+    padding: 13px 20px;
+    font-size: 1rem;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+    transition: background var(--transition), color var(--transition);
+    outline: none;
+}
+
+.btn-icon:hover {
+    background: var(--color-border);
+    color: var(--color-text);
+}
+
+.btn-icon:focus-visible {
+    box-shadow: var(--shadow-focus);
+}
+
+/* ── Progress ───────────────────────────────────────────────────────────── */
+#progress-section {
+    align-items: center;
+    text-align: center;
+}
+
+.spinner {
+    width: 52px;
+    height: 52px;
+    border: 4px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 4px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.progress-label {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--color-border);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--color-primary);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+}
+
+.progress-hint {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+}
+
+/* ── Download / Success ─────────────────────────────────────────────────── */
+#download-section {
+    align-items: center;
+    text-align: center;
+}
+
+.success-badge {
+    margin-bottom: 4px;
+}
+
+.success-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.success-subtitle {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+.download-note {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    margin-top: 4px;
+}
+
+/* ── Error Banner ───────────────────────────────────────────────────────── */
+.error-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--color-error-bg);
+    border: 1px solid var(--color-error-border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    color: var(--color-error);
+    margin-bottom: 16px;
+    animation: slide-in 0.15s ease;
+}
+
+@keyframes slide-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.error-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.error-message {
+    flex: 1;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.error-dismiss {
+    flex-shrink: 0;
+    color: var(--color-error);
+}
+
+.error-dismiss:hover {
+    background: var(--color-error-border);
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.site-footer {
+    text-align: center;
+    padding: 20px 16px;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-features {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    flex-wrap: wrap;
+}
+
+/* ── Utility ─────────────────────────────────────────────────────────────── */
+.hidden {
+    display: none !important;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .card {
+        padding: 20px 16px;
+    }
+
+    .drop-zone {
+        padding: 28px 16px 24px;
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .footer-features {
+        gap: 6px;
+    }
+}
+
+/* ── Reduced Motion ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .spinner {
+        animation: none;
+        border-top-color: var(--color-primary);
+        opacity: 0.7;
+    }
+
+    .progress-fill {
+        transition: none;
+    }
+
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

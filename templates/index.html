@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>PDF to Word Converter</title>
+    <!-- CSRF token injected server-side; read by app.js without page reload -->
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="site-header">
+            <div class="header-inner">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <rect width="32" height="32" rx="8" fill="#2563eb"/>
+                        <path d="M8 8h10l6 6v10H8V8z" fill="white" opacity="0.9"/>
+                        <path d="M18 8v6h6" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+                        <path d="M11 18h10M11 21h7" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="logo-text">PDF to Word</span>
+                </div>
+                <span class="header-badge">Secure &amp; Private</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="hero">
+                <h1 class="hero-title">Convert PDF to Word</h1>
+                <p class="hero-subtitle">
+                    Upload your PDF and download an editable .docx file instantly.
+                    Your file is <strong>never stored</strong> — deleted immediately after download.
+                </p>
+            </div>
+
+            <!-- ── STATE 1: Upload ─────────────────────────────────────── -->
+            <section id="upload-section" class="card" aria-label="Upload PDF">
+                <div
+                    id="drop-zone"
+                    class="drop-zone"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Drop a PDF file here or press Enter to browse"
+                >
+                    <div class="drop-icon" aria-hidden="true">
+                        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                            <circle cx="28" cy="28" r="28" fill="#eff6ff"/>
+                            <path d="M28 36V20M28 20l-6 6M28 20l6 6" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M18 40h20" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <p class="drop-primary">Drag &amp; drop your PDF here</p>
+                    <p class="drop-secondary">or</p>
+                    <label for="file-input" class="btn btn-outline">
+                        Browse File
+                        <input
+                            type="file"
+                            id="file-input"
+                            accept=".pdf,application/pdf"
+                            aria-hidden="true"
+                            tabindex="-1"
+                        >
+                    </label>
+                    <p class="drop-hint">PDF only &bull; Max 10 MB</p>
+                </div>
+
+                <div id="file-preview" class="file-preview hidden" aria-live="polite">
+                    <div class="file-preview-icon" aria-hidden="true">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <rect width="36" height="36" rx="6" fill="#fee2e2"/>
+                            <path d="M10 8h12l8 8v14H10V8z" fill="#dc2626" opacity="0.15"/>
+                            <path d="M10 8h12l8 8v14H10V8z" stroke="#dc2626" stroke-width="1.5"/>
+                            <path d="M22 8v8h8" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+                            <text x="13" y="25" font-size="7" font-weight="700" fill="#dc2626" font-family="sans-serif">PDF</text>
+                        </svg>
+                    </div>
+                    <div class="file-preview-info">
+                        <p id="file-name" class="file-name"></p>
+                        <p id="file-size" class="file-size"></p>
+                    </div>
+                    <button
+                        id="remove-file-btn"
+                        class="btn-icon"
+                        aria-label="Remove selected file"
+                        type="button"
+                    >
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                            <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <button
+                    id="convert-btn"
+                    class="btn btn-primary btn-full"
+                    disabled
+                    type="button"
+                >
+                    Convert to Word
+                </button>
+
+                <p class="privacy-note" aria-label="Privacy notice">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                        <path d="M7 1L1.5 3.5v4c0 3 2.5 5 5.5 6 3-1 5.5-3 5.5-6v-4L7 1z" stroke="currentColor" stroke-width="1.2"/>
+                    </svg>
+                    Files are processed on our server and deleted immediately after download.
+                </p>
+            </section>
+
+            <!-- ── STATE 2: Progress ───────────────────────────────────── -->
+            <section
+                id="progress-section"
+                class="card hidden"
+                aria-label="Conversion in progress"
+                aria-live="polite"
+            >
+                <div class="spinner" role="status" aria-label="Processing"></div>
+                <p id="progress-label" class="progress-label">Uploading...</p>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Upload progress">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p class="progress-hint">Please keep this tab open</p>
+            </section>
+
+            <!-- ── STATE 3: Download ──────────────────────────────────── -->
+            <section
+                id="download-section"
+                class="card hidden"
+                aria-label="Conversion complete"
+                aria-live="polite"
+            >
+                <div class="success-badge" aria-hidden="true">
+                    <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                        <circle cx="28" cy="28" r="28" fill="#dcfce7"/>
+                        <path d="M17 28l8 8 14-16" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2 class="success-title">Conversion Complete!</h2>
+                <p class="success-subtitle">Your Word document is ready to download.</p>
+
+                <a
+                    id="download-link"
+                    href="#"
+                    class="btn btn-success btn-full"
+                    download="converted.docx"
+                >
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                        <path d="M9 2v10M9 12l-4-4M9 12l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 16h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Download .docx
+                </a>
+
+                <button
+                    id="convert-another-btn"
+                    class="btn btn-ghost btn-full"
+                    type="button"
+                >
+                    Convert Another File
+                </button>
+
+                <p class="download-note">
+                    This link is one-time use. The file will be deleted from our server after download.
+                </p>
+            </section>
+
+            <!-- ── Error Banner ───────────────────────────────────────── -->
+            <div
+                id="error-banner"
+                class="error-banner hidden"
+                role="alert"
+                aria-live="assertive"
+                aria-atomic="true"
+            >
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="error-icon">
+                    <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M10 6v5M10 13.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <p id="error-message" class="error-message"></p>
+                <button
+                    id="dismiss-error"
+                    class="btn-icon error-dismiss"
+                    aria-label="Dismiss error"
+                    type="button"
+                >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <p>Files are encrypted in transit (HTTPS) and never stored permanently.</p>
+            <p class="footer-features">
+                <span>CSRF Protected</span>
+                <span aria-hidden="true">&bull;</span>
+                <span>Rate Limited</span>
+                <span aria-hidden="true">&bull;</span>
+                <span>Virus Scanned</span>
+                <span aria-hidden="true">&bull;</span>
+                <span>Auto-Deleted</span>
+            </p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
