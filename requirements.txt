@@ -1,0 +1,11 @@
+Flask==3.0.3
+Flask-WTF==1.2.1
+Flask-Limiter==3.7.0
+pdf2docx==0.5.8
+python-magic==0.4.27
+python-magic-bin==0.4.14
+Werkzeug==3.0.3
+python-dotenv==1.0.1
+APScheduler==3.10.4
+gunicorn==22.0.0
+waitress==3.0.0
